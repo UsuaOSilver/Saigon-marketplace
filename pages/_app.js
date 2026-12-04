@@ -12,18 +12,10 @@ function MyApp({ Component, pageProps }) {
           <p className='text-4xl font-bold'>Saigon Market</p>
           <div className='flex mt-6'>
             <div className='flex mt-2'>
-              <Link href="/">
-                <a className='mr-4 text-pink-500'>Home</a>
-              </Link>
-              <Link href="/create-nft">
-                <a className='mr-6 text-pink-500'>Sell NFT</a>
-              </Link>
-              <Link href="/my-nfts">
-                <a className='mr-6 text-pink-500'>My NFTs</a>
-              </Link>
-              <Link href="/dashboard">
-                <a className='mr-6 text-pink-500'>Dashboard</a>
-              </Link>
+              <Link href="/" className='mr-4 text-pink-500'>Home</Link>
+              <Link href="/create-nft" className='mr-6 text-pink-500'>Sell NFT</Link>
+              <Link href="/my-nfts" className='mr-6 text-pink-500'>My NFTs</Link>
+              <Link href="/dashboard" className='mr-6 text-pink-500'>Dashboard</Link>
             </div>
             <div className="flex justify-end flex-1 px-2">
               <div className="flex mr-6 items-stretch space-x-1">

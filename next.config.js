@@ -1,17 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
-  env: {
-    PRIVATE_KEY: process.env.PRIVATE_KEY,
-    INFURA_IPFS_PROJECT_ID: process.env.INFURA_IPFS_PROJECT_ID,
-    INFURA_IPFS_PROJECT_SECRET: process.env.INFURA_IPFS_PROJECT_SECRET,
-    GOERLI_RPC_URL: process.env.GOERLI_RPC_URL,
-    MUMBAI_RPC_URL: process.env.MUMBAI_RPC_URL,
-    POLYGON_MAINNET_RPC_URL: process.env.POLYGON_MAINNET_RPC_URL,
-    ETHERSCAN_API_KEY: process.env.ETHERSCAN_API_KEY, 
-    REPORT_GAS: process.env.REPORT_GAS
-  },
+  // Values listed under `env` are inlined into the browser bundle, so only
+  // public settings belong here. Never add PRIVATE_KEY, API secrets or
+  // Infura project secrets: they would be readable by anyone visiting the site.
+  // Wallet keys stay in .env and are read only by hardhat.config.js.
 }
 
 module.exports = nextConfig

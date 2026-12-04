@@ -2,7 +2,7 @@ import { useState } from "react"
 import { ethers } from 'ethers'
 import { create as ipfsHttpClient } from 'ipfs-http-client'
 import { useRouter } from 'next/router'
-import Web3Modal from 'web3modal'
+import { getSigner } from '../utils/getSigner'
 
 const client = ipfsHttpClient('https://ipfs.infura.io:5001/api/v0')
 
@@ -60,10 +60,7 @@ export default function CreateItem() {
     
     async function createListing() {
         const url = await uploadToIPFS()
-        const web3Modal = new Web3Modal()
-        const connection = await web3Modal.connect()
-        const provider = new ethers.providers.Web3Provider(connection)
-        const signer = provider.getSigner()
+        const { signer } = await getSigner()
                 
         /** Mint & List the NFT */
         let nft = new ethers.Contract(SaigonNFTAddress, SaigonNFTAbi.abi, signer)
