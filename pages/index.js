@@ -1,7 +1,7 @@
 import { ethers } from 'ethers'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import Web3Modal from 'web3modal'
+import { getSigner } from '../utils/getSigner'
 // import ConnectWallet from '@/components/ConnectWallet'
 // import ThemeSwitcher from '@/components/ThemeSwitcher'
 
@@ -55,10 +55,7 @@ export default function Home() {
   }
   async function buyNft(nft) {
     /** Needs the user to sign the transaction, so will use Web3Provider and sign it */
-    const web3Modal = new Web3Modal()
-    const connection = await web3Modal.connect()
-    const provider = new ethers.providers.Web3Provider(connection)
-    const signer = provider.getSigner()
+    const { signer } = await getSigner()
     const market = new ethers.Contract(SaigonMarketAddress, SaigonMarketAbi.abi, signer)
     
     /** User will be promted to pay the asking finalPrice to complete the transaction */

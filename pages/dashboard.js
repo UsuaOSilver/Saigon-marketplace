@@ -1,7 +1,7 @@
 import { ethers } from 'ethers'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import Web3Modal from 'web3modal'
+import { getSigner } from '../utils/getSigner'
 
 import SaigonMarketAddress from '../contractsData/SaigonMarket-address.json'
 import SaigonMarketAbi from '../contractsData/SaigonMarket.json'
@@ -17,13 +17,7 @@ export default function CreatorDashboard() {
         loadNFTs()
     }, [])
     async function loadNFTs() {
-        const web3Modal = new Web3Modal({
-            network: 'mainnet',
-            cacheProvider: true,
-        })
-        const connection = await web3Modal.connect()
-        const provider = new ethers.providers.Web3Provider(connection)
-        const signer = provider.getSigner()
+        const { signer } = await getSigner()
         
         let nft = new ethers.Contract(SaigonNFTAddress, SaigonNFTAbi.abi, signer)
         let market = new ethers.Contract(SaigonMarketAddress, SaigonMarketAbi.abi, signer)

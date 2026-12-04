@@ -2,7 +2,7 @@ import { ethers } from 'ethers'
 import { useEffect, useState } from "react"
 import { useRouter } from 'next/router'
 import axios from 'axios'
-import Web3Modal from 'web3modal'
+import { getSigner } from '../utils/getSigner'
 
 import SaigonMarketAddress from '../contractsData/SaigonMarket-address.json'
 import SaigonMarketAbi from '../contractsData/SaigonMarket.json'
@@ -26,10 +26,7 @@ export default function ResellNFT() {
     
     async function listNFTForSale() {
         if(!price) return
-        const web3Modal = new Web3Modal()
-        const connection = web3Modal.connect()
-        const provider = new ethers.providers.Web3Provider(connection)
-        const signer = provider.getSigner()
+        const { signer } = await getSigner()
         
         const priceFormatted = ethers.utils.parseUnits(formInput.price, 'ether')
         let nft = new ethers.Contract(SaigonNFTAddress, SaigonNFTAbi.abi, signer)

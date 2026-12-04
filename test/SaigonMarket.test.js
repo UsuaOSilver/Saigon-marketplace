@@ -21,7 +21,10 @@ describe("SaigonMarket Unit Tests", function() {
     /** Deploy contracts */
     saigonNFT = await SaigonNFT.deploy();
     await saigonNFT.deployed();
-    saigonMarket = await SaigonMarket.deploy(feeBps);
+    const SaigonNFTFactory = await hre.ethers.getContractFactory("SaigonNFTFactory");
+    const saigonNFTFactory = await SaigonNFTFactory.deploy();
+    await saigonNFTFactory.deployed();
+    saigonMarket = await SaigonMarket.deploy(feeBps, saigonNFTFactory.address);
     await saigonMarket.deployed();
     priceSaigonMarket = await PriceSaigonMarket.deploy();
     await priceSaigonMarket.deployed();

@@ -32,6 +32,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# this project uses npm; keep a single lockfile
+yarn.lock
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

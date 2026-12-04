@@ -33,7 +33,8 @@
     "noEmit": true,
     "incremental": true,
     "isolatedModules": true,
-    "jsx": "preserve"
+    "jsx": "preserve",
+    "moduleResolution": "node"
   },
   "exclude": [
     "node_modules",
@@ -43,6 +44,7 @@
     "./src",
     "test",
     "./*",
-    "./config"
-, "components"  ]
+    "./config",
+    "components"
+  ]
 }
