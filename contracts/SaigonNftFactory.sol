@@ -24,13 +24,14 @@ contract SaigonNFT is ERC721URIStorage, ERC2981 {
         _tokenIds.increment();
         
         uint256 newTokenId = _tokenIds.current();
-       
+
+        // The token must exist before its URI can be set.
+        _safeMint(msg.sender, newTokenId);
+
         _setTokenURI(newTokenId, _tokenURI);
-        
+
         emit Minted(_tokenURI);
 
-        _safeMint(msg.sender, newTokenId);
-    
         
         // Payment transferred 
         // (bool success, ) = owner.call{value: msg.value}("");
